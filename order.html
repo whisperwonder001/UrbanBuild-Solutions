@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | UrbanBuild Solutions</title>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .checkout-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 2rem;
+        }
+
+        @media(max-width: 768px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .summary-card,
+        .form-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .summary-card img {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .summary-card h2 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .summary-card .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin: 1rem 0;
+        }
+
+        [data-theme="dark"] .summary-card .price {
+            color: var(--text-color);
+        }
+
+        .success-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .success-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .success-modal {
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: 8px;
+            text-align: center;
+            max-width: 400px;
+        }
+
+        .success-modal h2 {
+            color: var(--success);
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header / Navbar -->
+    <header>
+        <div class="container navbar">
+            <a href="index.html" class="logo-wrapper">
+                <img src="images/logo.svg" alt="UrbanBuild Logo" class="site-logo">
+                <div class="logo-text">
+                    <div class="logo-main">UrbanBuild</div>
+                    <div class="logo-sub">Solutions</div>
+                </div>
+            </a>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html" data-i18n="navHome">Home</a></li>
+                <li><a href="products.html" data-i18n="navProducts">Products</a></li>
+                <li><a href="rentals.html" data-i18n="navRentals">Rental Equipment</a></li>
+                <li><a href="pricing.html" data-i18n="navPricing">Pricing</a></li>
+                <li><a href="about.html" data-i18n="navAbout">About</a></li>
+                <li><a href="contact.html" data-i18n="navContact">Contact</a></li>
+                <li>
+                    <a href="cart.html" class="cart-link">
+                        <span data-i18n="navCart">Cart </span>
+                        <span class="cart-badge" id="cart-badge" style="display: none;">0</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-controls">
+                <button class="theme-switch" id="theme-toggle">🌙 <span data-i18n="darkMode">Dark</span></button>
+                <button class="lang-switch" id="lang-toggle">اردو</button>
+                <div class="hamburger" id="hamburger-menu">☰</div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container py-4" style="min-height: 60vh;">
+        <h1 class="section-title" data-i18n="checkoutTitle">Checkout</h1>
+
+        <div id="checkout-content" class="checkout-container animate-fade-in">
+            <!-- Order Details -->
+            <div class="summary-card" id="item-summary">
+                <!-- Dynamically populated from JS -->
+                <div id="total-price-container"
+                    style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-color); display: none;">
+                    <h3 data-i18n="totalPrice" style="display: inline-block; margin-right: 10px;">Total Price:</h3>
+                    <span id="calculated-total" class="price"></span>
+                </div>
+            </div>
+
+            <!-- Buyer Form -->
+            <div class="form-card">
+                <h3 style="margin-bottom: 1.5rem;" data-i18n="buyerInfo">Buyer / Renter Information</h3>
+                <form id="order-form">
+                    <div class="form-group">
+                        <label data-i18n="fullName">Full Name</label>
+                        <input type="text" class="form-control" id="buyer-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="emailAddress">Email Address</label>
+                        <input type="email" class="form-control" id="buyer-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="phoneNumber">Phone Number</label>
+                        <input type="tel" class="form-control" id="buyer-phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="deliveryAddress">Delivery Address</label>
+                        <textarea class="form-control" id="buyer-address" style="min-height: 100px;"
+                            required></textarea>
+                    </div>
+
+                    <div class="form-group" id="rental-dates-container"
+                        style="display: none; background: rgba(0,0,0,0.02); padding: 15px; border-radius: 8px; border: 1px solid var(--border-color); margin-bottom: 15px;">
+                        <h4 style="margin-bottom: 15px; font-size: 1.1rem;">Rental Details</h4>
+                        <div id="rental-dates-list">
+                            <!-- Dynamically populated rows -->
+                        </div>
+                        <button type="button" class="btn" id="add-rental-date-btn"
+                            style="display: none; width: 100%; margin-top: 10px; background: transparent; color: var(--text-color); border: 1px dashed var(--border-color); box-shadow: none;"
+                            onclick="addRentalDateRow()">
+                            + Add Item
+                        </button>
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="paymentMethod">Payment Method</label>
+                        <select class="form-control" id="order-payment" required>
+                            <option value="cod" data-i18n="cashOnDelivery">Cash on Delivery</option>
+                            <option value="card" data-i18n="debitCreditCard">Debit / Credit Card</option>
+                            <option value="bank" data-i18n="advancedPayment">Bank Transfer</option>
+                            <option value="easypaisa" data-i18n="easypaisa">Easypaisa</option>
+                            <option value="jazzcash" data-i18n="jazzcash">JazzCash</option>
+                            <option value="nayapay" data-i18n="nayapay">NayaPay</option>
+                            <option value="sadapay" data-i18n="sadapay">SadaPay</option>
+                        </select>
+                    </div>
+
+                    <!-- Dynamic Payment Fields -->
+                    <div id="payment-details-container"
+                        style="display: none; background: var(--card-bg); padding: 15px; border-radius: 8px; margin-bottom: 15px; border: 1px solid var(--border-color);">
+                        <div id="card-details" style="display: none;">
+                            <label style="display: block; margin-bottom: 5px;">Card Number</label>
+                            <input type="text" class="form-control" placeholder="0000 0000 0000 0000"
+                                style="margin-bottom: 10px;">
+                            <div style="display: flex; gap: 10px;">
+                                <div style="flex: 1;">
+                                    <label style="display: block; margin-bottom: 5px;">Expiry Date</label>
+                                    <input type="text" class="form-control" placeholder="MM/YY">
+                                </div>
+                                <div style="flex: 1;">
+                                    <label style="display: block; margin-bottom: 5px;">CVV</label>
+                                    <input type="text" class="form-control" placeholder="123">
+                                </div>
+                            </div>
+                        </div>
+                        <div id="wallet-details" style="display: none;">
+                            <label style="display: block; margin-bottom: 5px;" id="wallet-label">Account Number / Mobile
+                                Number</label>
+                            <input type="text" class="form-control" placeholder="03XXXXXXXXX">
+                        </div>
+                        <div id="bank-details" style="display: none;">
+                            <p style="font-size: 0.9rem; color: var(--text-color);">Please transfer the total amount
+                                to:<br><strong>UrbanBuild Solutions</strong><br>Account No:
+                                <strong>1234567890</strong><br>Bank: <strong>Meezan Bank</strong>
+                            </p>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn"
+                        style="width: 100%; font-size: 1.1rem; padding: 1rem; margin-top: 1rem;"
+                        data-i18n="confirmOrder">Confirm Order</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="empty-state" class="text-center" style="display: none; padding: 5rem 0;">
+            <h2 data-i18n="noItem">No item selected for checkout.</h2>
+            <a href="products.html" class="btn my-4" data-i18n="backShop">Browse Products</a>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="success-overlay" id="success-overlay">
+        <div class="success-modal">
+            <h2 data-i18n="orderSuccessTitle">Order Placed Successfully!</h2>
+            <p data-i18n="orderSuccessDesc" style="margin-bottom: 2rem;">Thank you for your order. We will contact you
+                shortly to arrange delivery.</p>
+            <button class="btn" onclick="window.location.href='index.html'" data-i18n="navHome">Back to Home</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-col">
+                <a href="index.html" class="logo-wrapper" style="margin-bottom:15px;">
+                    <img src="images/logo.svg" alt="UrbanBuild Logo" class="site-logo">
+                    <div class="logo-text">
+                        <div class="logo-main">UrbanBuild</div>
+                        <div class="logo-sub" style="color:#fff;">Solutions</div>
+                    </div>
+                </a>
+                <p data-i18n="footerDesc">Providing top-tier construction materials and heavy machinery rentals to
+                    professionals worldwide.</p>
+            </div>
+            <div class="footer-col">
+                <h3 data-i18n="quickLinks">Quick Links</h3>
+                <ul>
+                    <li><a href="products.html" data-i18n="navProducts">Products</a></li>
+                    <li><a href="rentals.html" data-i18n="navRentals">Rental Equipment</a></li>
+                    <li><a href="pricing.html" data-i18n="navPricing">Pricing</a></li>
+                    <li><a href="about.html" data-i18n="navAbout">About Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3 data-i18n="contactInfo">Contact Info</h3>
+                <ul>
+                    <li class="dynamic-phone">📞 +92 (300) 123-4567</li>
+                    <li class="dynamic-email">✉️ info@urbanbuild.com.pk</li>
+                    <li class="dynamic-address">📍 I-9 Industrial Area, Islamabad, Pakistan</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-i18n="footerRights">© 2026 UrbanBuild Solutions. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/order.js"></script>
+</body>
+
+</html>

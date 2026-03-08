@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rental Equipment | UrbanBuild Solutions</title>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Header / Navbar -->
+    <header>
+        <div class="container navbar">
+            <a href="index.html" class="logo-wrapper">
+                <img src="images/logo.svg" alt="UrbanBuild Logo" class="site-logo">
+                <div class="logo-text">
+                    <div class="logo-main">UrbanBuild</div>
+                    <div class="logo-sub">Solutions</div>
+                </div>
+            </a>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html" data-i18n="navHome">Home</a></li>
+                <li><a href="products.html" data-i18n="navProducts">Products</a></li>
+                <li><a href="rentals.html" class="active" data-i18n="navRentals">Rental Equipment</a></li>
+                <li><a href="pricing.html" data-i18n="navPricing">Pricing</a></li>
+                <li><a href="about.html" data-i18n="navAbout">About</a></li>
+                <li><a href="contact.html" data-i18n="navContact">Contact</a></li>
+                <li>
+                    <a href="cart.html" class="cart-link">
+                        <span data-i18n="navCart">Cart </span>
+                        <span class="cart-badge" id="cart-badge" style="display: none;">0</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-controls">
+                <button class="theme-switch" id="theme-toggle">🌙 <span data-i18n="darkMode">Dark</span></button>
+                <button class="lang-switch" id="lang-toggle">اردو</button>
+                <div class="hamburger" id="hamburger-menu">☰</div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container py-4">
+        <h1 class="section-title" data-i18n="navRentals" style="margin-top: 2rem;">Rental Equipment</h1>
+
+        <!-- Search & Filters -->
+        <div class="filters">
+            <div class="search-bar">
+                <input type="text" id="rental-search" data-i18n="searchPlaceholder" placeholder="Search...">
+            </div>
+            <div class="category-filters">
+                <button class="filter-btn rental-filter active" data-category="All" data-i18n="filterAll">All
+                    Categories</button>
+                <button class="filter-btn rental-filter" data-category="Machines">Machines</button>
+                <button class="filter-btn rental-filter" data-category="Support">Support</button>
+                <button class="filter-btn rental-filter" data-category="Heavy Equipment">Heavy Equipment</button>
+                <button class="filter-btn rental-filter" data-category="Tools">Tools</button>
+                <button class="filter-btn rental-filter" data-category="Power">Power</button>
+                <button class="filter-btn rental-filter" data-category="Safety">Safety</button>
+            </div>
+        </div>
+
+        <!-- Rentals Grid -->
+        <div class="grid" id="rentals-grid">
+            <!-- Dynamically populated via app.js -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-col">
+                <a href="index.html" class="logo-wrapper" style="margin-bottom:15px;">
+                    <img src="images/logo.svg" alt="UrbanBuild Logo" class="site-logo">
+                    <div class="logo-text">
+                        <div class="logo-main">UrbanBuild</div>
+                        <div class="logo-sub" style="color:#fff;">Solutions</div>
+                    </div>
+                </a>
+                <p data-i18n="footerDesc">Providing top-tier construction materials and heavy machinery rentals to
+                    professionals worldwide.</p>
+            </div>
+            <div class="footer-col">
+                <h3 data-i18n="quickLinks">Quick Links</h3>
+                <ul>
+                    <li><a href="products.html" data-i18n="navProducts">Products</a></li>
+                    <li><a href="rentals.html" data-i18n="navRentals">Rental Equipment</a></li>
+                    <li><a href="pricing.html" data-i18n="navPricing">Pricing</a></li>
+                    <li><a href="about.html" data-i18n="navAbout">About Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3 data-i18n="contactInfo">Contact Info</h3>
+                <ul>
+                    <li class="dynamic-phone">📞 +1 (555) 123-4567</li>
+                    <li class="dynamic-email">✉️ info@urbanbuild.com</li>
+                    <li class="dynamic-address">📍 123 Industrial Ave, Build City</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-i18n="footerRights">© 2026 UrbanBuild Solutions. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

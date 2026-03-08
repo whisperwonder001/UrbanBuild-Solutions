@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="16" fill="#f39c12" />
+  <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="40" font-weight="900" fill="#2c3e50">U</text>
+  <path d="M 12 50 L 52 50 L 52 56 L 12 56 Z" fill="#2c3e50"/>
+</svg>

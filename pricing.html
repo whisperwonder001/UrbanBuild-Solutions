@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing | UrbanBuild Solutions</title>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Header / Navbar -->
+    <header>
+        <div class="container navbar">
+            <a href="index.html" class="logo-wrapper">
+                <img src="images/logo.svg" alt="UrbanBuild Logo" class="site-logo">
+                <div class="logo-text">
+                    <div class="logo-main">UrbanBuild</div>
+                    <div class="logo-sub">Solutions</div>
+                </div>
+            </a>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html" data-i18n="navHome">Home</a></li>
+                <li><a href="products.html" data-i18n="navProducts">Products</a></li>
+                <li><a href="rentals.html" data-i18n="navRentals">Rental Equipment</a></li>
+                <li><a href="pricing.html" class="active" data-i18n="navPricing">Pricing</a></li>
+                <li><a href="about.html" data-i18n="navAbout">About</a></li>
+                <li><a href="contact.html" data-i18n="navContact">Contact</a></li>
+                <li>
+                    <a href="cart.html" class="cart-link">
+                        <span data-i18n="navCart">Cart </span>
+                        <span class="cart-badge" id="cart-badge" style="display: none;">0</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-controls">
+                <button class="theme-switch" id="theme-toggle">🌙 <span data-i18n="darkMode">Dark</span></button>
+                <button class="lang-switch" id="lang-toggle">اردو</button>
+                <div class="hamburger" id="hamburger-menu">☰</div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container py-4">
+        <h1 class="section-title" data-i18n="ourPricing" style="margin-top: 2rem;">Our Pricing</h1>
+
+        <h2 data-i18n="navProducts">Products</h2>
+        <div class="table-responsive animate-fade-in">
+            <table class="styled-table" id="pricing-products-table">
+                <thead>
+                    <tr>
+                        <th data-i18n="navProducts">Product</th>
+                        <th data-i18n="navPricing">Price</th>
+                        <th data-i18n="category">Category</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Populated via script -->
+                </tbody>
+            </table>
+        </div>
+
+        <h2 data-i18n="navRentals" style="margin-top: 3rem;">Rental Equipment</h2>
+        <div class="table-responsive animate-fade-in">
+            <table class="styled-table" id="pricing-rentals-table">
+                <thead>
+                    <tr>
+                        <th data-i18n="navRentals">Equipment</th>
+                        <th data-i18n="navPricing">Price</th>
+                        <th data-i18n="category">Category</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Populated via script -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-col">
+                <a href="index.html" class="logo-wrapper" style="margin-bottom:15px;">
+                    <img src="images/logo.svg" alt="UrbanBuild Logo" class="site-logo">
+                    <div class="logo-text">
+                        <div class="logo-main">UrbanBuild</div>
+                        <div class="logo-sub" style="color:#fff;">Solutions</div>
+                    </div>
+                </a>
+                <p data-i18n="footerDesc">Providing top-tier construction materials and heavy machinery rentals to
+                    professionals worldwide.</p>
+            </div>
+            <div class="footer-col">
+                <h3 data-i18n="quickLinks">Quick Links</h3>
+                <ul>
+                    <li><a href="products.html" data-i18n="navProducts">Products</a></li>
+                    <li><a href="rentals.html" data-i18n="navRentals">Rental Equipment</a></li>
+                    <li><a href="pricing.html" data-i18n="navPricing">Pricing</a></li>
+                    <li><a href="about.html" data-i18n="navAbout">About Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3 data-i18n="contactInfo">Contact Info</h3>
+                <ul>
+                    <li class="dynamic-phone">📞 +1 (555) 123-4567</li>
+                    <li class="dynamic-email">✉️ info@urbanbuild.com</li>
+                    <li class="dynamic-address">📍 123 Industrial Ave, Build City</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-i18n="footerRights">© 2026 UrbanBuild Solutions. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const currentLang = localStorage.getItem('siteLang') || 'en';
+
+            const pt = document.querySelector('#pricing-products-table tbody');
+            window.appData.products.forEach(p => {
+                const name = currentLang === 'en' ? p.nameEn : p.nameUr;
+                pt.innerHTML += `<tr><td>${name}</td><td style="color:var(--primary-color); font-weight:bold;">${p.price}</td><td>${p.category}</td></tr>`;
+            });
+
+            const rt = document.querySelector('#pricing-rentals-table tbody');
+            window.appData.rentals.forEach(r => {
+                const name = currentLang === 'en' ? r.nameEn : r.nameUr;
+                rt.innerHTML += `<tr><td>${name}</td><td style="color:var(--primary-color); font-weight:bold;">${r.price}</td><td>${r.category}</td></tr>`;
+            });
+
+            // Re-render logic would go into app.js ideally if fully dynamic language switch on tables without reload is required
+            // For a static site, this is sufficiently dynamic.
+            const ls = document.getElementById('lang-toggle');
+            if (ls) {
+                ls.addEventListener('click', () => location.reload()); // Simple trick for tables
+            }
+        });
+    </script>
+</body>
+
+</html>
